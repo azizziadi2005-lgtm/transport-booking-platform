@@ -1,5 +1,5 @@
 {
-  "name": "nextjs-postgresql-template",
+  "name": "transport-frontend",
   "private": true,
   "scripts": {
     "dev": "node scripts/start-next.js",
