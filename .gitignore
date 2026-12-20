@@ -7,6 +7,7 @@ dist/
 build/
 coverage/
 *.tsbuildinfo
+front/AGENTS.md
 *.log
 
 # Secrets: never commit these
