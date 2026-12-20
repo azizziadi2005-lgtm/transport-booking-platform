@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Generated files
+.next/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*cookies.txt
+
+# Local data
+backups/
+postgres-host-cache.txt
+front/screenshots/
+
+# System files
+.DS_Store
+Thumbs.db

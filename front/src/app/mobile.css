@@ -1,0 +1,232 @@
+/* ==========================================================================
+   Responsive layer — loaded AFTER globals.css.
+   Uses real class names instead of fragile [style*="..."] attribute selectors
+   (those never matched React's camelCase inline styles).
+   ========================================================================== */
+
+/* ---------- Layout utilities ---------- */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.grid-2 > * { min-width: 0; overflow-wrap: anywhere; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.kpi-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 28px 0 36px; }
+.kpi-trio-item { display: flex; align-items: center; gap: 14px; }
+.dash-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr); gap: 18px; align-items: start; }
+.verify-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, .85fr); gap: 20px; align-items: start; }
+.verify-side { display: grid; gap: 18px; min-width: 0; }
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.inline-form { display: flex; gap: 8px; }
+.inline-form .input { flex: 1; min-width: 0; }
+.verify-details > div { min-width: 0; overflow-wrap: anywhere; }
+
+/* Admin reservations toolbar */
+.toolbar { padding: 18px 20px; display: flex; gap: 12px; justify-content: space-between; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.filter-form { display: flex; gap: 8px; flex-wrap: wrap; flex: 1 1 auto; min-width: 0; }
+.filter-form .search-wrap { position: relative; flex: 1 1 240px; max-width: 320px; min-width: 0; }
+.filter-form .search-wrap svg { position: absolute; left: 12px; top: 14px; color: var(--muted); }
+.filter-form .select { flex: 0 1 170px; min-width: 0; }
+.toolbar-meta { display: flex; align-items: center; gap: 10px; }
+.pager { padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--line); font-size: .82rem; }
+.pager > div { display: flex; gap: 8px; align-items: center; }
+
+/* Reports form */
+.report-form { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
+.report-form .field { flex: 1 1 150px; max-width: 220px; }
+
+/* Charts: scroll instead of shrinking labels to unreadable sizes */
+.chart-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.chart-label { font-size: 12px; }
+
+/* Modal structure (was inline styles) */
+.modal-head { padding: 22px 24px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.modal-head > div:first-child { min-width: 0; }
+.modal-body { padding: 20px 24px; }
+.modal-foot { padding: 16px 24px 22px; border-top: 1px solid var(--line); display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+
+/* Auth: logo is only in the aside, which is hidden on phones */
+.auth-mobile-brand { display: none; margin-bottom: 26px; }
+
+/* ---------- Cross-browser fixes ---------- */
+/* iOS Safari: date inputs ignore width and overflow their grid cell */
+.input[type="date"], .input[type="datetime-local"], .input[type="time"] {
+  display: block; width: 100%; min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none;
+}
+/* Long values in definition lists must wrap instead of pushing the layout */
+.panel dl { grid-template-columns: auto minmax(0, 1fr) !important; }
+.panel dl dd { min-width: 0; overflow-wrap: anywhere; }
+.toast-stack { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+
+/* Dynamic viewport height: the fixed sidebar's logout button was hidden
+   behind the mobile browser toolbar with 100vh */
+@supports (height: 100dvh) {
+  .admin-shell, .auth-layout { min-height: 100dvh; }
+  .admin-sidebar { height: 100dvh; }
+}
+.admin-sidebar { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* ---------- Tablet (<= 1020px) ---------- */
+@media (max-width: 1020px) {
+  .dash-grid, .verify-grid { grid-template-columns: minmax(0, 1fr); }
+  .verify-grid { gap: 18px; }
+  /* Driver on a phone: scanner first, RESULT second, manual entry last */
+  .verify-side { display: contents; }
+  .verify-grid > .card { order: 1; }
+  .verify-side > .verify-result { order: 2; }
+  .verify-side > .card:not(.verify-result) { order: 3; }
+  .admin-sidebar { top: 0; left: 0; bottom: 0; }
+}
+
+/* ---------- Phone (<= 760px) ---------- */
+@media (max-width: 760px) {
+  /* 16px prevents iOS Safari from zooming the page when an input is focused */
+  .input, .select, .textarea { font-size: 16px; }
+  .select { background-position: calc(100% - 18px) 21px, calc(100% - 13px) 21px; }
+
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi-trio { gap: 8px; margin: 22px 0 28px; }
+  .kpi-trio-item { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px !important; }
+  .kpi-trio-item > span { width: 34px !important; height: 34px !important; }
+
+  .toolbar { padding: 14px 12px; }
+  .filter-form { flex: 1 1 100%; }
+  .filter-form .search-wrap { flex: 1 1 100%; max-width: none; }
+  .filter-form .select { flex: 1 1 140px; }
+  .filter-form .btn { flex: 0 0 auto; }
+  .toolbar-meta { width: 100%; justify-content: space-between; }
+  .pager { padding: 12px; justify-content: center; }
+
+  .report-form .field { flex: 1 1 130px; max-width: none; }
+  .report-form .btn { flex: 1 1 auto; }
+
+  .chart-scroll svg { min-width: 520px; }
+
+  .auth-mobile-brand { display: inline-flex; }
+  .auth-main { padding-top: max(24px, env(safe-area-inset-top, 0px)); }
+
+  .modal-backdrop { align-items: end; padding: 0; }
+  .modal-card { width: 100%; max-height: 92dvh; border-radius: 16px 16px 0 0; }
+  .modal-head { padding: 18px 16px 0; }
+  .modal-body { padding: 16px; }
+  .modal-foot { padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .modal-foot .btn { flex: 1 1 140px; }
+  .modal-card .grid-2 { grid-template-columns: minmax(0, 1fr); }
+
+  /* ---- Tables become stacked cards (only tables whose cells carry data-label) ---- */
+  .table-wrap { margin-inline: 0 !important; width: 100% !important; }
+  .table:has(td[data-label]) { min-width: 0 !important; }
+  .table:has(td[data-label]) thead { display: none; }
+  .table:has(td[data-label]),
+  .table:has(td[data-label]) tbody,
+  .table:has(td[data-label]) tr,
+  .table:has(td[data-label]) td { display: block; width: 100%; }
+  .table:has(td[data-label]) tbody tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .table:has(td[data-label]) tbody tr:last-child { border-bottom: 0; }
+  .table:has(td[data-label]) td {
+    display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap;
+    gap: 6px 14px; padding: 6px 0; border: 0; text-align: right !important; overflow-wrap: anywhere;
+  }
+  .table:has(td[data-label]) td::before {
+    content: attr(data-label); margin-right: auto; text-align: left;
+    font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
+  }
+  .table:has(td[data-label]) td[colspan] { display: block; text-align: center !important; padding: 22px 0; }
+  .table:has(td[data-label]) td[colspan]::before { display: none; }
+  .table:has(td[data-label]) tbody tr:hover { background: transparent; }
+}
+
+@media (max-width: 480px) {
+  .kpi-grid { gap: 8px; }
+  .kpi-value { font-size: 1.5rem; }
+  .admin-content { padding-inline: 10px; }
+}
+
+/* ==========================================================================
+   Page-level grids (were inline styles that could not collapse on phones)
+   ========================================================================== */
+.detail-grid { display: grid; grid-template-columns: minmax(250px, .8fr) minmax(0, 1.2fr); gap: 24px; margin-top: 32px; align-items: start; }
+.res-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr); gap: 24px; margin-top: 28px; align-items: start; }
+.res-side { display: grid; gap: 18px; min-width: 0; }
+.profile-grid { display: grid; grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr); gap: 24px; margin-top: 30px; align-items: start; }
+.page-head-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
+.list-head-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.manager-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; flex-wrap: wrap; }
+.sort-form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cell-stack { min-width: 0; }
+.row-actions { display: inline-flex; gap: 2px; justify-content: flex-end; flex-wrap: wrap; }
+.legend-row { display: flex; gap: 16px; flex-wrap: wrap; font-size: .75rem; color: var(--muted); margin-top: 4px; }
+
+/* Trip card route (flex-wrap used to be inline and could not be overridden) */
+.route-line { flex-wrap: nowrap; gap: 10px; }
+.route-end { min-width: 0; flex: 0 1 auto; }
+.route-end h3 { overflow-wrap: anywhere; }
+.route-arrow { width: 42px; height: 1px; background: var(--line); position: relative; margin: 0 6px; align-self: center; flex: none; }
+.route-arrow svg { position: absolute; right: -4px; top: -7px; color: var(--teal); }
+
+/* Seat map: never overflow the cabin, whatever the number of columns */
+.seat { min-width: 0; }
+
+/* Header navigation: collapse to the hamburger earlier, the full menu
+   (4 links + role link + user + logout) does not fit between 761 and 1020px */
+@media (max-width: 1020px) {
+  .nav-links {
+    display: none; position: absolute; top: 100%; left: 12px; right: 12px;
+    flex-direction: column; align-items: stretch; background: #fff;
+    border: 1px solid var(--line); border-radius: 12px; padding: 8px; box-shadow: var(--shadow-lg);
+    max-height: calc(100dvh - 90px); overflow-y: auto;
+  }
+  .nav-links[data-open="true"] { display: flex; }
+  .nav-link { padding: 12px 13px; }
+  .nav-links .btn { width: 100%; }
+  .mobile-toggle { display: inline-flex; }
+
+  .detail-grid, .res-grid, .profile-grid { grid-template-columns: minmax(0, 1fr); }
+  .detail-grid { margin-top: 24px; gap: 20px; }
+  .res-grid { gap: 20px; }
+  .profile-grid { gap: 20px; }
+  .search-panel .btn { grid-column: 1 / -1; }
+
+  /* Closed drawer must not be reachable by keyboard / screen readers */
+  .admin-sidebar { visibility: hidden; transition: transform 220ms ease, visibility 0s linear 220ms; }
+  .admin-sidebar[data-open="true"] { visibility: visible; transition-delay: 0s; }
+}
+
+@media (max-width: 760px) {
+  .page-head-row > .btn, .page-head-row > button { width: 100%; }
+  .manager-head > .btn { width: 100%; }
+  .sort-form { width: 100%; }
+  .sort-form .select { flex: 1 1 0; min-width: 0; width: auto; }
+  .sort-form .btn { flex: 0 0 auto; }
+
+  .trip-card { padding: 16px; gap: 14px; }
+  .route-end h3 { font-size: 1.05rem !important; }
+  .route-arrow { width: 22px; margin: 0 2px; }
+
+  .kpi-trio-item > div { min-width: 0; }
+  .kpi-trio-item .mono { font-size: 1.25rem !important; }
+
+  .detail-grid { margin-top: 20px; }
+  .res-grid { margin-top: 20px; }
+
+  /* seat grid: let the aspect-ratio size the seats so 5-6 column buses fit a 320px phone */
+  .seat-grid .seat { min-height: 0; }
+  .seat-map { padding: 14px 10px 16px; }
+  .bus-cabin { border-radius: 22px 22px 12px 12px; }
+
+  .ticket-top { gap: 10px; }
+  .ticket-top > div:first-child { min-width: 0; flex: 1 1 200px; }
+
+  /* action cells in stacked-card tables: no label, buttons aligned right */
+  .table:has(td[data-label]) td[data-label=""]::before { display: none; }
+  .table:has(td[data-label]) td[data-label=""] { justify-content: flex-end; padding-top: 10px; }
+  .table:has(td[data-label]) .cell-stack { text-align: right; }
+
+  .legend-row { gap: 12px; }
+  .modal-card .grid-2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 380px) {
+  .home-stat-label { font-size: .66rem; }
+  .page-title { font-size: 1.55rem; }
+  .brand { font-size: 1rem; }
+  .brand-mark.brand-logo, .brand-mark.brand-logo img { width: 96px; }
+  .btn-lg { padding: 13px 16px; }
+}
